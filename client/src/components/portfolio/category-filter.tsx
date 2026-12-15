@@ -46,26 +46,26 @@ export function CategoryFilter() {
 		},
 		{
 			name: 'Bolig',
-			href: '/portfolio/category/housing',
+			href: '/portfolio/housing',
 			children: [
 				{
 					name: 'Detaljer',
-					href: '/portfolio/category/housing-details',
+					href: '/portfolio/housing-details',
 				},
-				{ name: 'Drone', href: '/portfolio/category/housing-drone' },
+				{ name: 'Drone', href: '/portfolio/housing-drone' },
 				{
 					name: 'Kveldsbilder',
-					href: '/portfolio/category/housing-evening',
+					href: '/portfolio/housing-evening',
 				},
 			],
 		},
 		{
 			name: 'Portretter',
-			href: '/portfolio/category/business',
+			href: '/portfolio/business',
 			children: [
 				{
 					name: 'Portretter',
-					href: '/portfolio/category/business-portraits',
+					href: '/portfolio/business-portraits',
 				},
 			],
 		},

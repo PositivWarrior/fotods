@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet';
+import { PageSeo } from '@/components/seo/page-seo';
+import { usePortfolioSeo } from '@/lib/seo/use-portfolio-seo';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Gallery } from '@/components/portfolio/gallery';
@@ -88,6 +89,11 @@ export default function PortfolioPage() {
 	}, [categorySlug, categories, categoriesLoading]);
 
 	const activeCategory = categories?.find((cat) => cat.slug === categorySlug);
+	const seo = usePortfolioSeo({
+		categorySlug: categorySlug || undefined,
+		categories,
+		activeCategory,
+	});
 
 	// Scroll to top on page load
 	useEffect(() => {
@@ -96,32 +102,13 @@ export default function PortfolioPage() {
 
 	return (
 		<>
-			<Helmet>
-				<title>
-					{activeCategory
-						? `${activeCategory.name} Fotografering | FotoDS Portefølje`
-						: 'Portefølje | FotoDS - Dawid Siedlec Fotografi'}
-				</title>
-				<meta
-					name="description"
-					content={`Se profesjonell ${
-						activeCategory?.name.toLowerCase() || 'interiør'
-					}fotografering av Dawid Siedlec. Høykvalitetsbilder som viser vakre rom og arkitektoniske detaljer.`}
-				/>
-				<meta
-					property="og:title"
-					content={`${
-						activeCategory?.name || 'Portefølje'
-					} | FotoDS - Dawid Siedlec Fotografi`}
-				/>
-				<meta
-					property="og:description"
-					content={`Se profesjonell ${
-						activeCategory?.name.toLowerCase() || 'interiør'
-					}fotografering av Dawid Siedlec. Høykvalitetsbilder som viser vakre rom og arkitektoniske detaljer.`}
-				/>
-				<meta property="og:type" content="website" />
-			</Helmet>
+			<PageSeo
+				title={seo.title}
+				description={seo.description}
+				path={seo.path}
+				noindex={seo.noindex}
+				jsonLd={seo.jsonLd}
+			/>
 
 			<Header />
 

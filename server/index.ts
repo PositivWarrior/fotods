@@ -36,6 +36,17 @@ app.get('/health', (_req, res) => {
 	res.status(200).send('OK');
 });
 
+// SEO: only https://fotods.no (served from Hostinger) should be indexed.
+// The API and any copy of the frontend served from another host
+// (e.g. fotods-production.up.railway.app) get noindex to avoid duplicates.
+const INDEXABLE_HOSTS = new Set(['fotods.no']);
+app.use((req, res, next) => {
+	if (req.path.startsWith('/api') || !INDEXABLE_HOSTS.has(req.hostname)) {
+		res.setHeader('X-Robots-Tag', 'noindex');
+	}
+	next();
+});
+
 // Use compression middleware
 app.use(compression());
 

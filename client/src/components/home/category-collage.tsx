@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { Category, Photo } from '@shared/schema';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { photoAlt } from '@/lib/seo/photo-alt';
 
 export function CategoryCollage() {
 	const { data: categories, isLoading: categoriesLoading } = useQuery<
@@ -143,7 +144,14 @@ export function CategoryCollage() {
 									<div className="overflow-hidden">
 										<img
 											src={mainPhoto.thumbnailUrl}
-											alt={mainPhoto.title}
+											alt={photoAlt({
+												title: mainPhoto.title,
+												description: mainPhoto.description,
+												categoryName: category.name,
+												index: 0,
+											})}
+											loading="lazy"
+											decoding="async"
 											className="w-full h-56 object-cover transform hover:scale-105 transition-transform duration-500"
 										/>
 									</div>
@@ -169,7 +177,16 @@ export function CategoryCollage() {
 											>
 												<img
 													src={photo.thumbnailUrl}
-													alt={photo.title}
+													alt={photoAlt({
+														title: photo.title,
+														description:
+															photo.description,
+														categoryName:
+															category.name,
+														index: index + 1,
+													})}
+													loading="lazy"
+													decoding="async"
 													className="w-full h-24 object-cover transform hover:scale-105 transition-transform duration-500"
 												/>
 											</div>

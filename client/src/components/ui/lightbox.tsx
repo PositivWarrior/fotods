@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import YetAnotherLightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import { Photo } from "@shared/schema";
+import { photoAlt } from "@/lib/seo/photo-alt";
 
 // Create a type to define the expected lightbox component props
 interface EnhancedLightboxProps {
@@ -18,9 +19,9 @@ export function EnhancedLightbox({ isOpen, photos, currentIndex, onClose }: Enha
   // Filter out any photos without a valid imageUrl to prevent errors
   const validPhotos = photos.filter(photo => photo && photo.imageUrl && typeof photo.imageUrl === 'string');
   
-  const slides = validPhotos.map(photo => ({
+  const slides = validPhotos.map((photo, index) => ({
     src: photo.imageUrl,
-    alt: photo.title || 'Photo',
+    alt: photoAlt({ title: photo.title, description: photo.description, index }),
     width: 1600,
     height: 1200
   }));

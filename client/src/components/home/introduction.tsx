@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
 import { services } from '@/lib/services';
+import { DEFINITION } from '@/lib/seo/site';
 
 export function Introduction() {
 	return (
@@ -16,6 +17,9 @@ export function Introduction() {
 					<h2 className="text-3xl font-poppins font-semibold mb-8">
 						Drone • Foto • Video
 					</h2>
+					<p className="text-secondary text-lg leading-relaxed mb-10">
+						{DEFINITION}
+					</p>
 				</motion.div>
 
 				<div className="grid grid-cols-3 gap-4 md:gap-6 max-w-3xl mx-auto">
@@ -33,7 +37,10 @@ export function Introduction() {
 							>
 								<img
 									src={service.icon}
-									alt={`${service.title} icon`}
+									alt=""
+									aria-hidden="true"
+									width={40}
+									height={40}
 									className="h-8 w-8 md:h-10 w-10 mx-auto mb-2 md:mb-4"
 								/>
 								<h3 className="text-sm md:text-xl font-poppins font-semibold">

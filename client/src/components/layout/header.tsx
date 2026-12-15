@@ -83,20 +83,20 @@ export function Header() {
 	let navigation: NavItemWithChildren[] = [
 		{
 			name: 'Bolig',
-			href: '/portfolio/category/housing',
+			href: '/portfolio/housing',
 		},
 		{
 			name: 'Kveldsbilder',
-			href: '/portfolio/category/housing-evening',
+			href: '/portfolio/housing-evening',
 		},
 		{
 			name: 'Drone',
-			href: '/portfolio/category/housing-drone',
+			href: '/portfolio/housing-drone',
 		},
-		{ name: 'Video', href: '/portfolio/category/video' },
+		{ name: 'Video', href: '/portfolio/video' },
 		{
 			name: 'Portretter',
-			href: '/portfolio/category/business',
+			href: '/portfolio/business',
 		},
 		{ name: 'Priser', href: '/priser' },
 		{ name: 'Kontakt', href: '/contact' },

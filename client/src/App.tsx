@@ -63,24 +63,24 @@ function Router() {
 	);
 }
 
+function isPrivatePath(location: string): boolean {
+	return location === '/auth' || location.startsWith('/admin');
+}
+
 function App() {
 	const [location] = useLocation();
-	const canonicalUrl = `https://fotods.no${location === '/' ? '' : location}`;
 
+	// Page components set title, description and canonical via <PageSeo>.
+	// Admin and login routes must never be indexed.
 	return (
 		<QueryClientProvider client={queryClient}>
 			<AuthProvider>
 				<TooltipProvider>
-					<Helmet>
-						<title>
-							FotoDS | Dawid Siedlec - Bolig- og eiendomsfotograf
-						</title>
-						<meta
-							name="description"
-							content="Profesjonell bolig- og eiendomsfotograf Dawid Siedlec."
-						/>
-						<link rel="canonical" href={canonicalUrl} />
-					</Helmet>
+					{isPrivatePath(location) && (
+						<Helmet>
+							<meta name="robots" content="noindex, nofollow" />
+						</Helmet>
+					)}
 					<Toaster />
 					<Suspense fallback={<div>Loading...</div>}>
 						<Router />

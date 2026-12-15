@@ -1,7 +1,7 @@
 import { Link } from 'wouter';
 import { motion } from 'framer-motion';
 import logoImage from '../../assets/logo_no_bg.webp';
-import heroBackgroundImageJPEG from '../../assets/Hero.jpg';
+import heroBackgroundImageJPEG from '../../assets/Hero_1920.jpg';
 import heroBackgroundImageWEBP from '../../assets/Hero.webp';
 
 export function Hero() {
@@ -19,7 +19,9 @@ export function Hero() {
 					/>
 					<img
 						src={heroBackgroundImageJPEG}
-						alt="Profesjonell interiørfotografering av FotoDS"
+						alt="Stue med peis, sofa og maleri – interiørfoto av FotoDS"
+						width={1920}
+						height={1280}
 						className="w-full h-full object-cover opacity-85"
 						loading="eager"
 					/>
@@ -48,7 +50,9 @@ export function Hero() {
 				>
 					<img
 						src={logoImage}
-						alt="FotoDS Logo"
+						alt="FotoDS logo"
+						width={160}
+						height={158}
 						className="w-full h-full hero-logo"
 					/>
 				</motion.div>
@@ -59,12 +63,12 @@ export function Hero() {
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.8, delay: 1.2 }}
 				>
-					<h1 className="text-4xl md:text-6xl font-poppins font-semibold leading-tight mb-6">
-						Dawid Siedlec
+					<h1 className="text-4xl md:text-6xl font-poppins font-semibold leading-tight mb-10">
+						<span className="block mb-6">Dawid Siedlec</span>{' '}
+						<span className="block font-inter font-normal text-xl md:text-2xl text-white/90">
+							Profesjonell Eiendomsfotograf
+						</span>
 					</h1>
-					<p className="text-xl md:text-2xl mb-10 text-white/90">
-						Profesjonell Eiendomsfotograf
-					</p>
 					<Link
 						href="/contact"
 						className="inline-block bg-primary text-white px-8 py-3 font-medium rounded-none hover:bg-secondary transition-colors duration-300"

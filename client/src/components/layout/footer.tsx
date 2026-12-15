@@ -77,7 +77,7 @@ export function Footer() {
 							</li>
 							<li>
 								<Link
-									href="/portfolio/category/video"
+									href="/portfolio/video"
 									className="text-white/80 hover:text-white transition-colors"
 								>
 									Video
@@ -85,10 +85,18 @@ export function Footer() {
 							</li>
 							<li>
 								<Link
-									href="/portfolio/category/business"
+									href="/portfolio/business"
 									className="text-white/80 hover:text-white transition-colors"
 								>
 									Portretter
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/about"
+									className="text-white/80 hover:text-white transition-colors"
+								>
+									Om Meg
 								</Link>
 							</li>
 							<li>

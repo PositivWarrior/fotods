@@ -199,7 +199,7 @@ export default function AdminTestimonials() {
   const startEditing = (testimonial: Testimonial) => {
     form.reset({
       name: testimonial.name,
-      role: testimonial.role,
+      role: testimonial.role ?? undefined,
       content: testimonial.content,
       rating: testimonial.rating,
       isActive: testimonial.isActive,

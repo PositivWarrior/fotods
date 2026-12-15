@@ -8,6 +8,10 @@
     # RewriteRule ^test-rewrite\.html$ https://www.google.com [R=301,L]
     # --- End Test Rule ---
 
+    # SEO: one canonical host. www.fotods.no -> https://fotods.no (301)
+    RewriteCond %{HTTP_HOST} ^www\.fotods\.no$ [NC]
+    RewriteRule (.*) https://fotods.no%{REQUEST_URI} [L,R=301]
+
     # Force HTTPS
     RewriteCond %{HTTPS} off
     RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

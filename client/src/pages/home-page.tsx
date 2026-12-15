@@ -1,4 +1,6 @@
-import { Helmet } from 'react-helmet';
+import { PageSeo } from '@/components/seo/page-seo';
+import { PAGES } from '@/lib/seo/site';
+import { faqPage } from '@/lib/seo/structured-data';
 import { Hero } from '@/components/home/hero';
 import { Introduction } from '@/components/home/introduction';
 import { CategoryCollage } from '@/components/home/category-collage';
@@ -7,29 +9,17 @@ import { Testimonials } from '@/components/home/testimonials';
 import { ContactForm } from '@/components/contact/contact-form';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { FaqSection } from '@/components/home/faq-section';
 
 export default function HomePage() {
 	return (
 		<>
-			<Helmet>
-				<title>
-					FotoDS | Dawid Siedlec - Profesjonell Interiørfotografering
-				</title>
-				<meta
-					name="description"
-					content="Profesjonelle interiørfotograferingstjenester av Dawid Siedlec. Spesialiserer seg på eiendoms-, arkitektur- og interiørdesignfotografering i Norge."
-				/>
-				<meta
-					property="og:title"
-					content="FotoDS | Dawid Siedlec - Profesjonell Interiørfotografering"
-				/>
-				<meta
-					property="og:description"
-					content="Profesjonelle interiørfotograferingstjenester av Dawid Siedlec. Spesialiserer seg på eiendoms-, arkitektur- og interiørdesignfotografering i Norge."
-				/>
-				<meta property="og:type" content="website" />
-				<meta property="og:url" content="https://fotods.no" />
-			</Helmet>
+			<PageSeo
+				title={PAGES.home.title}
+				description={PAGES.home.description}
+				path={PAGES.home.path}
+				jsonLd={[faqPage()]}
+			/>
 
 			<Header />
 
@@ -43,6 +33,7 @@ export default function HomePage() {
 
 				<AboutSection showHeroImage={false} />
 				<Testimonials />
+				<FaqSection />
 				<ContactForm />
 			</main>
 

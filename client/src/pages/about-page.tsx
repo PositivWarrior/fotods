@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet';
+import { PageSeo } from '@/components/seo/page-seo';
+import { PAGES } from '@/lib/seo/site';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { AboutSection } from '@/components/about/about-section';
@@ -14,22 +15,11 @@ export default function AboutPage() {
 
 	return (
 		<>
-			<Helmet>
-				<title>Om Meg | FotoDS - Dawid Siedlec Fotografi</title>
-				<meta
-					name="description"
-					content="Lær mer om Dawid Siedlec, en profesjonell interiørfotograf i Norge med en lidenskap for å fange skjønnheten i arkitektur og design."
-				/>
-				<meta
-					property="og:title"
-					content="Om Meg | FotoDS - Dawid Siedlec Fotografi"
-				/>
-				<meta
-					property="og:description"
-					content="Lær mer om Dawid Siedlec, en profesjonell interiørfotograf i Norge med en lidenskap for å fange skjønnheten i arkitektur og design."
-				/>
-				<meta property="og:type" content="website" />
-			</Helmet>
+			<PageSeo
+				title={PAGES.about.title}
+				description={PAGES.about.description}
+				path={PAGES.about.path}
+			/>
 
 			<Header />
 

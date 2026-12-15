@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet';
+import { PageSeo } from '@/components/seo/page-seo';
+import { PAGES } from '@/lib/seo/site';
+import { priceCatalog } from '@/lib/seo/structured-data';
+import { pricingPackages, extraServices } from '@/lib/pricing';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { motion } from 'framer-motion';
@@ -17,85 +20,10 @@ import {
 } from 'lucide-react';
 import { Link } from 'wouter';
 
-const pricingPackages = [
-	{
-		category: 'Eiendomsfotografering',
-		name: 'Liten pakke',
-		price: '3500 NOK',
-		features: ['20 bilder +', '2 maste foto', 'Plantegning 2D'],
-		icon: Home,
-	},
-	{
-		category: 'Eiendomsfotografering',
-		name: 'Medium pakke',
-		price: '6500 NOK',
-		features: ['30 bilder +', '2 maste foto', 'Plantegning 2D'],
-		icon: Home,
-	},
-	{
-		category: 'Eiendomsfotografering',
-		name: 'Premium pakke',
-		price: '8000 NOK',
-		features: [
-			'45 bilder +',
-			'2 maste foto',
-			'5 drone bilder',
-			'5 kvelds bilder',
-			'Plantegning 2D',
-		],
-		icon: Home,
-		popular: true,
-	},
-	{
-		category: 'Tilleggstjenester',
-		name: 'Plantegning 2D',
-		price: '400 NOK',
-		features: ['Plantegning 2D'],
-		icon: Settings,
-	},
-	{
-		category: 'Tilleggstjenester',
-		name: 'Plantegning 3D',
-		price: '1000 NOK',
-		features: ['Plantegning 3D'],
-		icon: Settings,
-	},
-];
-
-const extraServices = [
-	{
-		name: 'Kvelds bilder',
-		items: [
-			{ description: 'Sommerhalvåret', price: '4500 NOK' },
-			{ description: 'Vinterhalvåret', price: '3000 NOK' },
-		],
-	},
-	{
-		name: 'Drone Bilder',
-		items: [{ description: '5 bilder', price: '3000 NOK' }],
-	},
-	{
-		name: 'Video tjenester',
-		items: [
-			{
-				description: '30 sekunders video presentasjon av bolig',
-				price: '2000 NOK',
-			},
-			{
-				description:
-					'60 sekunders video presentasjon av bolig med drone video inkludert',
-				price: '3500 NOK',
-			},
-		],
-	},
-	{
-		name: 'Andre tjenester',
-		items: [
-			{ description: 'Nøkkel henting', price: '300 NOK' },
-			{ description: 'Avbestilling samme dag', price: '1500 NOK' },
-		],
-	},
-];
+const packageIcons = {
+	home: Home,
+	settings: Settings,
+} as const;
 
 export default function PriserPage() {
 	useEffect(() => {
@@ -104,22 +32,12 @@ export default function PriserPage() {
 
 	return (
 		<>
-			<Helmet>
-				<title>Priser | FotoDS - Dawid Siedlec Fotografi</title>
-				<meta
-					name="description"
-					content="Oversikt over priser og pakker for eiendomsfotografering og tilleggstjenester hos FotoDS."
-				/>
-				<meta
-					property="og:title"
-					content="Priser | FotoDS - Dawid Siedlec Fotografi"
-				/>
-				<meta
-					property="og:description"
-					content="Oversikt over priser og pakker for eiendomsfotografering og tilleggstjenester hos FotoDS."
-				/>
-				<meta property="og:type" content="website" />
-			</Helmet>
+			<PageSeo
+				title={PAGES.priser.title}
+				description={PAGES.priser.description}
+				path={PAGES.priser.path}
+				jsonLd={[priceCatalog()]}
+			/>
 
 			<Header />
 
@@ -192,7 +110,9 @@ export default function PriserPage() {
 												</div>
 											)}
 											<div className="flex-grow">
-												<pkg.icon className="w-10 h-10 text-primary mb-4 mx-auto" />
+												<PackageIcon
+													icon={pkg.icon}
+												/>
 												<h3 className="text-xl font-poppins font-semibold text-center mb-2 text-primary">
 													{pkg.name}
 												</h3>
@@ -251,7 +171,9 @@ export default function PriserPage() {
 											viewport={{ once: true }}
 										>
 											<div className="flex-grow">
-												<pkg.icon className="w-10 h-10 text-primary mb-4 mx-auto" />
+												<PackageIcon
+													icon={pkg.icon}
+												/>
 												<h3 className="text-xl font-poppins font-semibold text-center mb-2 text-primary">
 													{pkg.name}
 												</h3>
@@ -436,3 +358,8 @@ export default function PriserPage() {
 // For now, assuming Link from wouter is available. If not, add:
 // import { Link } from 'wouter';
 // at the top.
+
+function PackageIcon({ icon }: { icon: keyof typeof packageIcons }) {
+	const Icon = packageIcons[icon];
+	return <Icon className="w-10 h-10 text-primary mb-4 mx-auto" />;
+}

@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import 'react-lazy-load-image-component/src/effects/blur.css';
+import { photoAlt } from '@/lib/seo/photo-alt';
 
 interface GalleryProps {
 	category?: string;
@@ -109,6 +110,14 @@ export function Gallery({ category: categorySlugProp }: GalleryProps) {
 						key={photo.id}
 						photo={photo}
 						index={index}
+						alt={photoAlt({
+							title: photo.title,
+							description: photo.description,
+							categoryName: allCategories?.find(
+								(cat) => cat.id === photo.categoryId,
+							)?.name,
+							index,
+						})}
 						onImageClick={() => openLightbox(index)}
 					/>
 				))}
@@ -138,10 +147,11 @@ export function Gallery({ category: categorySlugProp }: GalleryProps) {
 interface GalleryItemProps {
 	photo: Photo;
 	index: number;
+	alt: string;
 	onImageClick: () => void;
 }
 
-function GalleryItem({ photo, onImageClick }: GalleryItemProps) {
+function GalleryItem({ photo, alt, onImageClick }: GalleryItemProps) {
 	return (
 		<motion.div
 			className="group relative aspect-square overflow-hidden rounded-lg shadow-lg cursor-pointer"
@@ -152,7 +162,7 @@ function GalleryItem({ photo, onImageClick }: GalleryItemProps) {
 			whileHover={{ scale: 1.03 }}
 		>
 			<LazyLoadImage
-				alt={photo.title || 'Portfoliobilde'}
+				alt={alt}
 				effect="blur"
 				src={photo.thumbnailUrl || photo.imageUrl}
 				width="100%"

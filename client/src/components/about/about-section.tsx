@@ -1,6 +1,7 @@
 import { Camera, Lightbulb, Edit, Instagram, Facebook } from 'lucide-react';
 import { motion } from 'framer-motion';
 import dawidImage from '../../assets/Dawid_hero.jpg';
+import dawidImageWebp from '../../assets/Dawid_hero.webp';
 
 interface AboutSectionProps {
 	showHeroImage?: boolean;
@@ -207,11 +208,7 @@ export function AboutSection({ showHeroImage = false }: AboutSectionProps) {
 							{/* Top section: Image and text (Para1, Para2, and Para3 on lg) */}
 							<div className="flex flex-col md:flex-row md:items-stretch md:space-x-12">
 								<div className="w-full md:w-5/12 mb-8 md:mb-0">
-									<img
-										src={dawidImage}
-										alt="Dawid Siedlec - Fotograf"
-										className="rounded-lg shadow-xl w-full h-full object-cover"
-									/>
+									<DawidPhoto />
 								</div>
 								<div className="w-full md:w-7/12">
 									{heading}
@@ -255,16 +252,29 @@ export function AboutSection({ showHeroImage = false }: AboutSectionProps) {
 								transition={{ duration: 0.6 }}
 								viewport={{ once: true }}
 							>
-								<img
-									src={dawidImage}
-									alt="Dawid Siedlec - Fotograf"
-									className="rounded-lg shadow-xl w-full h-full object-cover"
-								/>
+								<DawidPhoto />
 							</motion.div>
 						</div>
 					)}
 				</motion.div>
 			</div>
 		</section>
+	);
+}
+
+function DawidPhoto() {
+	return (
+		<picture className="block w-full h-full">
+			<source srcSet={dawidImageWebp} type="image/webp" />
+			<img
+				src={dawidImage}
+				alt="Dawid Siedlec, eiendomsfotograf i FotoDS"
+				width={1200}
+				height={919}
+				loading="lazy"
+				decoding="async"
+				className="rounded-lg shadow-xl w-full h-full object-cover"
+			/>
+		</picture>
 	);
 }

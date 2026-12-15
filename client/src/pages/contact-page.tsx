@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet';
+import { PageSeo } from '@/components/seo/page-seo';
+import { PAGES } from '@/lib/seo/site';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { ContactForm } from '@/components/contact/contact-form';
@@ -13,22 +14,11 @@ export default function ContactPage() {
 
 	return (
 		<>
-			<Helmet>
-				<title>Kontakt | FotoDS - Dawid Siedlec Fotografi</title>
-				<meta
-					name="description"
-					content="Kontakt Dawid Siedlec for en uforpliktende prat om dine fotograferingsbehov. Tilgjengelig for prosjekter i hele Norge."
-				/>
-				<meta
-					property="og:title"
-					content="Kontakt | FotoDS - Dawid Siedlec Fotografi"
-				/>
-				<meta
-					property="og:description"
-					content="Kontakt Dawid Siedlec for en uforpliktende prat om dine fotograferingsbehov. Tilgjengelig for prosjekter i hele Norge."
-				/>
-				<meta property="og:type" content="website" />
-			</Helmet>
+			<PageSeo
+				title={PAGES.contact.title}
+				description={PAGES.contact.description}
+				path={PAGES.contact.path}
+			/>
 
 			<Header />
 

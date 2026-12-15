@@ -3,12 +3,46 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 import { fileURLToPath } from 'url';
+import type { Plugin } from 'vite';
+import {
+	buildHeadTags,
+	buildLlmsTxt,
+	buildSitemapXml,
+} from './client/src/lib/seo/static-files';
+import { serializeJsonLd, siteGraph } from './client/src/lib/seo/structured-data';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+/**
+ * Bakes SEO data from client/src/lib/seo into the static build:
+ * home-page meta + site-wide JSON-LD + <noscript> text in index.html,
+ * and generated /sitemap.xml and /llms.txt.
+ */
+function fotodsSeo(): Plugin {
+	return {
+		name: 'fotods-seo',
+		transformIndexHtml() {
+			return buildHeadTags(serializeJsonLd(siteGraph()));
+		},
+		generateBundle() {
+			this.emitFile({
+				type: 'asset',
+				fileName: 'sitemap.xml',
+				source: buildSitemapXml(),
+			});
+			this.emitFile({
+				type: 'asset',
+				fileName: 'llms.txt',
+				source: buildLlmsTxt(),
+			});
+		},
+	};
+}
 
 export default defineConfig({
 	plugins: [
 		react(),
+		fotodsSeo(),
 		runtimeErrorOverlay(),
 		...(process.env.NODE_ENV !== 'production' &&
 		process.env.REPL_ID !== undefined

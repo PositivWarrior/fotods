@@ -12,6 +12,7 @@ export function AdminLayout({ children, title }: AdminLayoutProps) {
     <div className="flex h-screen bg-background">
       <Helmet>
         <title>{title} | FotoDS Admin</title>
+        <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       
       <AdminSidebar />
