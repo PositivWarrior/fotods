@@ -13,6 +13,10 @@ import {
 	buildNoscriptBody,
 	buildSitemapXml,
 	escapeHtml,
+	NOT_FOUND_HEAD,
+	routeHeads,
+	routeHtml,
+	routeHtmlFile,
 } from './static-files';
 import { isMeaningfulText, photoAlt } from './photo-alt';
 
@@ -131,5 +135,39 @@ describe('photoAlt', () => {
 
 	test('uses a real title when there is one', () => {
 		expect(photoAlt({ title: 'Stue med peis', index: 0 })).toBe('Stue med peis');
+	});
+});
+
+describe('per-route HTML', () => {
+	const tags = buildHeadTags('{}').filter((t) => t.injectTo === 'head' && t.tag !== 'script');
+	const head = tags
+		.map((t) => {
+			const attrs = Object.entries(t.attrs ?? {}).map(([k, v]) => ` ${k}="${v}"`).join('');
+			return t.tag === 'title' ? `<title>${t.children}</title>` : `<${t.tag}${attrs}>`;
+		})
+		.join('\n');
+	const indexHtml = `<html><head>\n${head}\n</head><body></body></html>`;
+
+	test('covers every public path exactly once', () => {
+		expect(routeHeads().map((r) => r.path).sort()).toEqual([...publicPaths()].sort());
+	});
+
+	test('sets the route title, description and canonical', () => {
+		const html = routeHtml(indexHtml, { ...PAGES.priser });
+		expect(html).toContain(`<title>${escapeHtml(PAGES.priser.title)}</title>`);
+		expect(html).toContain('<link rel="canonical" href="https://fotods.no/priser"');
+		expect(html).toContain('<meta property="og:url" content="https://fotods.no/priser"');
+		expect(html).not.toContain(escapeHtml(PAGES.home.title));
+	});
+
+	test('404 page is noindex and has no canonical', () => {
+		const html = routeHtml(indexHtml, NOT_FOUND_HEAD);
+		expect(html).toContain('content="noindex, follow"');
+		expect(html).not.toContain('rel="canonical"');
+	});
+
+	test('maps paths to files under _pages', () => {
+		expect(routeHtmlFile('/')).toBe('index.html');
+		expect(routeHtmlFile('/portfolio/video')).toBe('_pages/portfolio/video.html');
 	});
 });

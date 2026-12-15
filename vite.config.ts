@@ -4,10 +4,15 @@ import path from 'path';
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 import { fileURLToPath } from 'url';
 import type { Plugin } from 'vite';
+import { mkdirSync, readFileSync, writeFileSync } from 'fs';
 import {
+	NOT_FOUND_HEAD,
 	buildHeadTags,
 	buildLlmsTxt,
 	buildSitemapXml,
+	routeHeads,
+	routeHtml,
+	routeHtmlFile,
 } from './client/src/lib/seo/static-files';
 import { serializeJsonLd, siteGraph } from './client/src/lib/seo/structured-data';
 
@@ -35,6 +40,18 @@ function fotodsSeo(): Plugin {
 				fileName: 'llms.txt',
 				source: buildLlmsTxt(),
 			});
+		},
+		// After index.html is written: one HTML file per route with its own
+		// title, description and canonical (served by .htaccess), plus 404.html.
+		writeBundle(options) {
+			const outDir = options.dir ?? path.resolve(__dirname, 'dist/public');
+			const indexHtml = readFileSync(path.join(outDir, 'index.html'), 'utf-8');
+			for (const head of [...routeHeads(), NOT_FOUND_HEAD]) {
+				const file = head === NOT_FOUND_HEAD ? '404.html' : routeHtmlFile(head.path);
+				const target = path.join(outDir, file);
+				mkdirSync(path.dirname(target), { recursive: true });
+				writeFileSync(target, routeHtml(indexHtml, head), 'utf-8');
+			}
 		},
 	};
 }

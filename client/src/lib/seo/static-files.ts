@@ -150,3 +150,60 @@ export function buildNoscriptBody(): string {
 		`<a href="tel:${BUSINESS.telephone.replace(/\s/g, '')}">${escapeHtml(BUSINESS.telephone)}</a></p>`,
 	].join('\n');
 }
+
+export interface RouteHead {
+	/** URL path, e.g. "/priser". */
+	path: string;
+	title: string;
+	description: string;
+	noindex?: boolean;
+}
+
+/** Every indexable route with its own head, matching what <PageSeo> renders. */
+export function routeHeads(): RouteHead[] {
+	return [
+		...Object.values(PAGES).map(({ path, title, description }) => ({ path, title, description })),
+		...CATEGORY_META.map((c) => ({ path: categoryPath(c.slug), title: c.title, description: c.description })),
+	];
+}
+
+export const NOT_FOUND_HEAD: RouteHead = {
+	path: '/404',
+	title: 'Siden finnes ikke | FotoDS',
+	description:
+		'Siden du leter etter finnes ikke. Gå til forsiden til FotoDS for å se portefølje, priser og kontaktinformasjon.',
+	noindex: true,
+};
+
+function setMetaContent(html: string, key: 'name' | 'property', id: string, value: string): string {
+	const pattern = new RegExp(`(<meta ${key}="${id}" content=")[^"]*(")`);
+	if (!pattern.test(html)) throw new Error(`index.html has no <meta ${key}="${id}">`);
+	return html.replace(pattern, (_m, start: string, end: string) => `${start}${escapeHtml(value)}${end}`);
+}
+
+/**
+ * Copy of the built index.html with the head of one route, so crawlers that do
+ * not run JavaScript get the right title, description and canonical. Tags carry
+ * data-react-helmet, so <PageSeo> still replaces them in the browser.
+ */
+export function routeHtml(indexHtml: string, head: RouteHead): string {
+	let html = indexHtml.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(head.title)}</title>`);
+	html = setMetaContent(html, 'name', 'description', head.description);
+	html = setMetaContent(html, 'property', 'og:title', head.title);
+	html = setMetaContent(html, 'property', 'og:description', head.description);
+	html = setMetaContent(html, 'name', 'twitter:title', head.title);
+	html = setMetaContent(html, 'name', 'twitter:description', head.description);
+	if (head.noindex) {
+		return setMetaContent(html, 'name', 'robots', 'noindex, follow');
+	}
+	const url = escapeHtml(absoluteUrl(head.path));
+	const tags =
+		`<link rel="canonical" href="${url}" data-react-helmet="true">\n` +
+		`    <meta property="og:url" content="${url}" data-react-helmet="true">\n  </head>`;
+	return html.replace('</head>', () => tags);
+}
+
+/** Where the per-route copy is written inside the build output ("/" stays index.html). */
+export function routeHtmlFile(path: string): string {
+	return path === '/' ? 'index.html' : `_pages${path}.html`;
+}
