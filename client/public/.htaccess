@@ -19,10 +19,6 @@
     # Old category URLs: /portfolio/category/video -> /portfolio/video
     RewriteRule ^portfolio/category/([^/]+)$ https://fotods.no/portfolio/$1 [R=301,L]
 
-    # Generated page copies and 404.html are not pages of their own (direct requests only)
-    RewriteCond %{ENV:REDIRECT_STATUS} ^$
-    RewriteRule ^(_pages/|404\.html$) - [R=404,L]
-
     # Pages with their own title and canonical, generated at build time: /priser -> /_pages/priser.html
     RewriteCond %{DOCUMENT_ROOT}/_pages/$1.html -f
     RewriteRule ^([a-z0-9/-]+)$ /_pages/$1.html [L]
