@@ -2,6 +2,9 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # /home/ is still requested by Google and is not a page here (first, so it takes one hop)
+    RewriteRule ^home/?$ https://fotods.no/ [R=301,L]
+
     # One canonical host: www.fotods.no and http -> https://fotods.no (301)
     RewriteCond %{HTTP_HOST} ^www\.fotods\.no$ [NC]
     RewriteRule ^ https://fotods.no%{REQUEST_URI} [L,R=301]
